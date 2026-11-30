@@ -64,7 +64,7 @@ endif()
 
 set(COPYRIGHT_HOLDERS "The %s developers")
 set(COPYRIGHT_HOLDERS_FINAL "The ${CLIENT_NAME} developers")
-set(CLIENT_BUGREPORT "https://github.com/umkoin/umkoin/issues")
+set(CLIENT_BUGREPORT "https://github.com/bitcoin/bitcoin/issues")
 
 #=============================
 # Language setup
@@ -716,6 +716,3 @@ if(configure_warnings)
     message("  ******\n")
     message(AUTHOR_WARNING "Warnings have been encountered!")
 endif()
-
-# We want all build properties to be encapsulated properly.
-include(WarnAboutGlobalProperties)
