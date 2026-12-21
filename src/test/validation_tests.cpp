@@ -142,11 +142,11 @@ BOOST_AUTO_TEST_CASE(test_assumeutxo)
     }
 
     const auto out110 = *params->AssumeutxoForHeight(110);
-    BOOST_CHECK_EQUAL(out110.hash_serialized.ToString(), "b952555c8ab81fec46f3d4253b7af256d766ceb39fb7752b9d18cdf4a0141327");
+    BOOST_CHECK_EQUAL(out110.hash_serialized.ToString(), "86e9a1205b418b16dde3a18a78c730e30137e28466bda5dbf6b33ab8fc05447c");
     BOOST_CHECK_EQUAL(out110.m_chain_tx_count, 111U);
 
-    const auto out110_2 = *params->AssumeutxoForBlockhash(uint256{"6affe030b7965ab538f820a56ef56c8149b7dc1d1c144af57113be080db7c397"});
-    BOOST_CHECK_EQUAL(out110_2.hash_serialized.ToString(), "b952555c8ab81fec46f3d4253b7af256d766ceb39fb7752b9d18cdf4a0141327");
+    const auto out110_2 = *params->AssumeutxoForBlockhash(uint256{"135eec25a6fb277884e5824e7aa7d052c4868161c99a5122170b5266f86c273d"});
+    BOOST_CHECK_EQUAL(out110_2.hash_serialized.ToString(), "86e9a1205b418b16dde3a18a78c730e30137e28466bda5dbf6b33ab8fc05447c");
     BOOST_CHECK_EQUAL(out110_2.m_chain_tx_count, 111U);
 }
 
@@ -175,8 +175,7 @@ BOOST_AUTO_TEST_CASE(block_malleation)
         CMutableTransaction coinbase;
         coinbase.vin.resize(1);
         if (include_witness) {
-            coinbase.vin[0].scriptWitness.stack.resize(1);
-            coinbase.vin[0].scriptWitness.stack[0] = std::vector<unsigned char>(32, 0x00);
+            coinbase.vin[0].scriptWitness = CScriptWitness{{std::vector<unsigned char>(32, 0x00)}};
         }
 
         coinbase.vout.resize(1);
@@ -312,8 +311,7 @@ BOOST_AUTO_TEST_CASE(block_malleation)
         {
             CMutableTransaction mtx;
             mtx.vin.resize(1);
-            mtx.vin[0].scriptWitness.stack.resize(1);
-            mtx.vin[0].scriptWitness.stack[0] = {0};
+            mtx.vin[0].scriptWitness = CScriptWitness{{{0}}};
             block.vtx.push_back(MakeTransactionRef(mtx));
         }
         block.hashMerkleRoot = BlockMerkleRoot(block);
@@ -334,8 +332,10 @@ BOOST_AUTO_TEST_CASE(block_malleation)
         // Malleating witnesses should be caught by `IsBlockMutated`.
         {
             CMutableTransaction mtx{*block.vtx[1]};
-            assert(!mtx.vin[0].scriptWitness.stack[0].empty());
-            ++mtx.vin[0].scriptWitness.stack[0][0];
+            assert(!mtx.vin[0].scriptWitness[0].empty());
+            auto stack = mtx.vin[0].scriptWitness.ToVectors();
+            ++stack[0][0];
+            mtx.vin[0].scriptWitness = CScriptWitness{stack};
             block.vtx[1] = MakeTransactionRef(mtx);
         }
         // Without also updating the witness commitment, the merkle root should
@@ -352,7 +352,7 @@ BOOST_AUTO_TEST_CASE(block_malleation)
         // Test malleating the coinbase witness reserved value
         {
             CMutableTransaction mtx{*block.vtx[0]};
-            mtx.vin[0].scriptWitness.stack.resize(0);
+            mtx.vin[0].scriptWitness = {};
             block.vtx[0] = MakeTransactionRef(mtx);
             block.hashMerkleRoot = BlockMerkleRoot(block);
         }

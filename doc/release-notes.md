@@ -53,6 +53,10 @@ Notable changes
 - #36818 seeds: drop 21.ninja as a makeseeds source
 - #36894 net_processing: set fDisconnect instead of calling DisconnectNode
 
+### Mempool
+
+- #36895 Keep witness stacks in serialized form in CScriptWitness
+
 ### RPC
 
 - #37020 rpc: fix getmempoolfeeratediagram result description
@@ -115,6 +119,7 @@ Thanks to everyone who directly contributed to this release:
 - marcofleon
 - nervana21
 - Lőrinc
+- Pieter Wuille
 - Ryan Ofsky
 - Sebastian Falbesoner
 - Sjors Provoost

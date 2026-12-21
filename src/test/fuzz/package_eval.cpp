@@ -237,8 +237,7 @@ FUZZ_TARGET(ephemeral_package_eval, .init = initialize_tx_pool)
 
     chainstate.SetMempool(&tx_pool);
 
-    LIMITED_WHILE(fuzzed_data_provider.remaining_bytes() > 0, 300)
-    {
+    LIMITED_WHILE (fuzzed_data_provider.remaining_bytes() > 0, 300) {
         Assert(!mempool_outpoints.empty());
 
         std::vector<CTransactionRef> txs;
@@ -289,7 +288,7 @@ FUZZ_TARGET(ephemeral_package_eval, .init = initialize_tx_pool)
                     // Create input
                     CTxIn in;
                     in.prevout = outpoint;
-                    in.scriptWitness.stack = P2WSH_EMPTY_TRUE_STACK;
+                    in.scriptWitness = CScriptWitness{P2WSH_EMPTY_TRUE_STACK};
 
                     tx_mut.vin.push_back(in);
                 }
@@ -392,8 +391,7 @@ FUZZ_TARGET(tx_package_eval, .init = initialize_tx_pool)
 
     chainstate.SetMempool(&tx_pool);
 
-    LIMITED_WHILE(fuzzed_data_provider.remaining_bytes() > 0, 300)
-    {
+    LIMITED_WHILE (fuzzed_data_provider.remaining_bytes() > 0, 300) {
         Assert(!mempool_outpoints.empty());
 
         std::vector<CTransactionRef> txs;
@@ -438,7 +436,7 @@ FUZZ_TARGET(tx_package_eval, .init = initialize_tx_pool)
                     in.prevout = outpoint;
                     in.nSequence = sequence;
                     in.scriptSig = script_sig;
-                    in.scriptWitness.stack = script_wit_stack;
+                    in.scriptWitness = CScriptWitness{script_wit_stack};
 
                     tx_mut.vin.push_back(in);
                 }

@@ -729,14 +729,16 @@ void umkk_transaction_input_destroy(umkk_TransactionInput* input)
 
 size_t umkk_witness_stack_count_items(const umkk_WitnessStack* witness_stack)
 {
-    return umkk_WitnessStack::get(witness_stack).stack.size();
+    return umkk_WitnessStack::get(witness_stack).size();
 }
 
 int umkk_witness_stack_get_item_at(const umkk_WitnessStack* witness_stack, size_t index, umkk_WriteBytes writer, void* user_data)
 {
-    const auto& stack{umkk_WitnessStack::get(witness_stack).stack};
+    const auto& stack{umkk_WitnessStack::get(witness_stack)};
     assert(index < stack.size());
-    return writer(stack[index].data(), stack[index].size(), user_data);
+    // Look up the element once.
+    const auto element = stack[index];
+    return writer(element.data(), element.size(), user_data);
 }
 
 umkk_WitnessStack* umkk_witness_stack_copy(const umkk_WitnessStack* witness_stack)
