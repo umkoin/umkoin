@@ -1,9 +1,9 @@
-v32.x Release Notes
+v32.2rc1 Release Notes
 ===================
 
-Umkoin Core version 32.x is now available from:
+Umkoin Core version 32.2rc1 is now available from:
 
-  <http://www.umkoin.org/bin/umkoin-core-32.x/>
+  <http://www.umkoin.org/bin/umkoin-core-32.2/test.rc1/>
 
 This release includes various bug fixes and performance
 improvements, as well as updated translations.
@@ -143,8 +143,8 @@ Thanks to everyone who directly contributed to this release:
 - Ryan Ofsky
 - Sebastian Falbesoner
 - Sjors Provoost
-- Will Clark
 - Vasil Dimov
+- Will Clark
 
 As well as to everyone that helped with translations on
 [Transifex](https://explore.transifex.com/umkoin/umkoin-core/).
